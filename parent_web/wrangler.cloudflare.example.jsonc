@@ -1,0 +1,29 @@
+{
+  // Copy to ignored wrangler.cloudflare.local.jsonc and replace every
+  // REPLACE_* value with a verified account/resource/origin value.
+  // Never put secrets, tokens or access-code hashes in either config file.
+  "name": "REPLACE_WITH_VERIFIED_WORKER_NAME",
+  "account_id": "REPLACE_WITH_VERIFIED_ACCOUNT_ID",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-10-02",
+  "workers_dev": true,
+  // The page has one origin; no per-version preview hosts.
+  "preview_urls": false,
+  "build": { "command": "npm run build" },
+  // Assets are embedded in the Worker so its no-store and security headers
+  // apply to every response. Do not add an assets directory or SPA fallback.
+  "vars": {
+    "SNAPSHOT_STORAGE": "d1",
+    "PUSH_ENABLED": "false",
+    "PUSH_SUBJECT": "https://REPLACE_WITH_VERIFIED_WORKER_HOST/",
+    "PUSH_DELIVERY_BATCH_SIZE": "4"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "REPLACE_WITH_VERIFIED_DATABASE_NAME",
+      "database_id": "REPLACE_WITH_VERIFIED_DATABASE_ID",
+      "migrations_dir": "drizzle"
+    }
+  ]
+}

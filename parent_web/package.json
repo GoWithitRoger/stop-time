@@ -1,0 +1,26 @@
+{
+  "name": "arrival-parent-web",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node dev.mjs",
+    "demo": "node demo/run.mjs",
+    "demo:screenshots": "node demo/screenshots.mjs",
+    "test": "TZ=America/Chicago node --test tests/*.test.mjs",
+    "test:browser": "npm run build && playwright test",
+    "lint": "eslint .",
+    "demo:gif": "node demo/animation.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "drizzle-kit": "^0.31.11",
+    "drizzle-orm": "^0.45.3",
+    "esbuild": "0.28.2",
+    "eslint": "10.11.0",
+    "globals": "17.13.0"
+  }
+}

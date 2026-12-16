@@ -1,0 +1,13 @@
+#setup-form input[type="email"],
+#setup-form input[type="text"] {
+  width: 100%;
+  min-height: 54px;
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--input);
+  color: var(--ink);
+  font-size: 17px;
+}
+#setup-form .reset-effects { margin-top: 9px; }
+#setup-form .form-error + .reset-effects { margin-top: 0; }

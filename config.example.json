@@ -1,0 +1,4 @@
+{
+  "_comment": "Copy to config.local.json (ignored by Git). dataSource is 'demo' for the simulated route, or 'module:ClassName' for your own adapter, for example 'my_portal_adapter:PortalSource'. See docs/connect-your-portal.md. Anything else your adapter needs can go in this file under its own keys. Keep it out of version control.",
+  "dataSource": "demo"
+}

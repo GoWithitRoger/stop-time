@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Connect account · Bus arrival</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/change-code.css">
+  <link rel="stylesheet" href="/setup.css">
+  <script src="/setup.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="login-view" aria-labelledby="setup-title">
+      <h1 id="setup-title">Connect account</h1>
+      <p class="login-prompt">Enter the bus portal login so Bus arrival can show where the bus is.</p>
+      <p id="setup-status" class="reset-status" role="status" aria-live="polite"></p>
+      <form id="setup-form" autocomplete="off" aria-describedby="setup-privacy" hidden>
+        <label for="setup-email">Bus portal email</label>
+        <input id="setup-email" name="email" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" required>
+        <label for="setup-password" class="confirm-label">Bus portal password</label>
+        <input id="setup-password" name="password" type="password" autocomplete="off" maxlength="128" required>
+        <label for="setup-student" class="confirm-label">Child’s first name</label>
+        <input id="setup-student" name="student" type="text" autocomplete="off" autocapitalize="words" maxlength="60">
+        <p class="reset-effects">Only needed if the account has more than one student.</p>
+        <p class="form-error" id="setup-error" role="alert"></p>
+        <p id="setup-privacy" class="reset-effects">Your password is encrypted on this device before it is sent. The hosting service only stores the encrypted bytes and cannot read them. The password is used only to read the child’s bus location. If you can, use a password you don’t use anywhere else.</p>
+        <button class="primary-button" id="setup-submit" type="submit">Connect</button>
+      </form>
+      <p class="reset-back"><a href="/">Back to Bus arrival</a></p>
+    </section>
+  </main>
+  <noscript><p class="noscript">JavaScript is required to use this private setup link.</p></noscript>
+</body>
+</html>

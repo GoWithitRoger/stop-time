@@ -1,0 +1,12 @@
+dist/
+node_modules/
+.env
+.env.*
+!.env.example
+
+# Local Cloudflare deployment state and credentials
+.wrangler/
+.dev.vars
+.dev.vars.*
+wrangler.cloudflare.local.jsonc
+wrangler.cloudflare.*.local.jsonc

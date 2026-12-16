@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Change shared code · Bus arrival</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/change-code.css">
+  <script src="/change-code.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section class="login-view" aria-labelledby="reset-title">
+      <h1 id="reset-title">Change shared code</h1>
+      <p class="login-prompt">Choose a new shared code for Bus arrival.</p>
+      <p id="reset-status" class="reset-status" role="status" aria-live="polite"></p>
+      <form id="reset-form" action="/api/access-reset" method="post" autocomplete="on" aria-describedby="reset-effects" hidden>
+        <input type="hidden" name="username" autocomplete="username" value="Bus arrival">
+        <label for="new-code">New shared code</label>
+        <input id="new-code" name="code" type="password" autocomplete="new-password" minlength="16" maxlength="256" required>
+        <label for="confirm-code" class="confirm-label">Confirm new shared code</label>
+        <input id="confirm-code" name="confirmCode" type="password" autocomplete="new-password" minlength="16" maxlength="256" required>
+        <p class="form-error" id="reset-error" role="alert"></p>
+        <p id="reset-effects" class="reset-effects">Changing the code signs everyone out. Everyone will need to sign in with the new code and re-enable alerts on each device.</p>
+        <button class="primary-button" id="reset-submit" type="submit">Change shared code</button>
+      </form>
+      <p class="reset-back"><a href="/">Back to Bus arrival</a></p>
+    </section>
+  </main>
+  <noscript><p class="noscript">JavaScript is required to use this private change-code link.</p></noscript>
+</body>
+</html>

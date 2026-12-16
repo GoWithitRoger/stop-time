@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy to household.local.json (ignored by Git) and replace every value. Times are 24-hour local clock times in the timezone below.",
+  "timezone": "America/New_York",
+  "collectionStart": {"toSchool": "06:30", "fromSchool": "15:00"},
+  "reminders": {"toSchool": "07:15", "fromSchool": "16:00"},
+  "predepartureCutoff": "05:30",
+  "agentLabelPrefix": "com.example.bus-arrival",
+  "publishOrigins": ["https://bus-arrival.example.workers.dev"],
+  "contact": {"name": "Your name", "email": "you@example.com"},
+  "weatherStation": "KJFK"
+}

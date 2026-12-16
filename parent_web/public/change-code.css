@@ -1,0 +1,6 @@
+.confirm-label { margin-top: 24px; }
+.reset-effects { margin: 0 0 22px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.reset-status { font-size: 15px; line-height: 1.6; }
+.reset-status:empty { display: none; }
+.reset-back { margin-top: 24px; font-size: 14px; }
+.reset-back a { color: var(--muted); }

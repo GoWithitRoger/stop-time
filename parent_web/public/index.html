@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#fbfcfe" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121d2a" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Bus arrival</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+  <script src="/alerts.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <section id="login-view" class="login-view" aria-labelledby="login-title" hidden>
+      <h1 id="login-title">Bus arrival</h1>
+      <p class="login-prompt">Enter the shared code to access the website.</p>
+      <form id="login-form" action="/sign-in" method="post" autocomplete="on">
+        <input type="hidden" name="username" autocomplete="username" value="Bus arrival">
+        <label for="access-code">Shared code</label>
+        <input id="access-code" name="code" type="password" autocomplete="current-password" required>
+        <p class="form-error" id="login-error" role="alert"></p>
+        <button class="primary-button" type="submit">Continue</button>
+      </form>
+    </section>
+    <section id="arrival-view" aria-labelledby="page-title" hidden>
+      <header class="page-header">
+        <h1 id="page-title" class="page-title"><svg class="bus-mark" viewBox="0 0 22 25" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" focusable="false"><rect x="2" y="2" width="18" height="18" rx="4"/><path d="M2 13h18M11 3v9M6 20v3M16 20v3"/><circle cx="6" cy="16.5" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg><span>Bus arrival</span></h1>
+        <button id="alerts-toggle" class="text-button alerts-toggle" type="button" aria-expanded="false" aria-controls="alerts-settings"><svg class="alert-bell" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M5 8a5 5 0 0 1 10 0c0 5 2 5 2 6H3c0-1 2-1 2-6Zm3 9h4"/></svg>Alerts<svg class="alerts-chevron" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4"/></svg></button>
+      </header>
+      <section class="alerts" aria-label="Device notifications">
+
+        <div id="alerts-settings" hidden>
+          <p id="alerts-intro" class="alerts-intro">Optional notifications on this device. Choose the alerts you want.</p>
+          <fieldset id="alert-options">
+            <legend class="sr-only">Alert types</legend>
+            <label><input type="checkbox" id="afternoon_school_departure"> Bus leaves school in the afternoon</label>
+            <label><input type="checkbox" id="morning_previous_stop_arrival"> Bus reaches the stop before yours in the morning</label>
+            <label><input type="checkbox" id="morning_previous_stop_departure"> Bus leaves the stop before yours in the morning</label>
+            <label><input type="checkbox" id="morning_scheduled_reminder"> Morning pickup reminder</label>
+            <label><input type="checkbox" id="afternoon_scheduled_reminder"> Afternoon pickup reminder</label>
+          </fieldset>
+          <p class="alerts-note">Reminders use Central time and include the latest available ETA and what it is based on. Preliminary estimates are labeled.</p>
+          <p id="alerts-availability" class="alerts-note"></p>
+          <p id="alerts-permission" class="alerts-note" aria-live="polite"></p>
+          <p id="alerts-install" class="alerts-note" hidden>On iPhone or iPad, use Share, Add to Home Screen, then open the app to enable alerts. Requires iOS or iPadOS 16.4 or later.</p>
+          <p class="alerts-note">No names or addresses. Alerts may be delayed by the bus feed or phone settings.</p>
+          <div class="alert-actions">
+            <button id="alerts-enable" class="alert-button" type="button" disabled>Enable on this device</button>
+            <button id="alerts-save" class="alert-button" type="button" hidden>Save choices</button>
+            <button id="alerts-test" class="text-button" type="button" hidden>Test notification</button>
+            <button id="alerts-disable" class="text-button" type="button" hidden>Turn off</button>
+          </div>
+          <p id="alerts-status" class="alerts-note" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+      <article class="arrival-surface">
+        <p id="connection-error" class="connection-error" role="status"></p>
+        <section id="collector-notice" class="collector-notice" aria-label="Bus update status" hidden>
+          <p id="collector-warning" class="collector-warning" role="status" aria-live="polite"></p>
+          <p id="last-success" class="last-success"></p>
+        </section>
+        <div class="trip-heading">
+          <p class="service-date" id="service-date"></p>
+          <p class="trip-period" id="trip-period"></p>
+        </div>
+        <section class="estimate" aria-live="polite" aria-atomic="true">
+          <p id="estimate-heading" class="estimate-heading">Estimated arrival at bus stop</p>
+          <div class="time-row">
+            <p id="estimate-time" class="estimate-time">—</p>
+            <p class="time-detail"><span id="estimate-countdown" class="estimate-countdown"></span><span id="estimate-range" class="estimate-range"></span></p>
+          </div>
+          <div id="trip-progress" class="trip-progress" hidden>
+            <span id="progress-leg-0" class="progress-leg leg-first" aria-hidden="true"></span>
+            <span id="progress-leg-1" class="progress-leg leg-second" aria-hidden="true"></span>
+            <ol class="progress-stages" aria-label="Trip stages">
+              <li id="progress-stage-0"><span class="stage-dot" aria-hidden="true"></span><span id="progress-label-0">School</span></li>
+              <li id="progress-stage-1"><span class="stage-dot" aria-hidden="true"></span><span id="progress-label-1"></span></li>
+              <li id="progress-stage-2"><span class="stage-dot" aria-hidden="true"></span><span id="progress-label-2">Bus stop</span></li>
+            </ol>
+            <span id="progress-bus" class="progress-bus" aria-hidden="true" hidden><svg viewBox="0 0 22 25" fill="none" stroke="currentColor" stroke-width="1.7" focusable="false"><rect x="2" y="2" width="18" height="18" rx="4"/><path d="M2 13h18M11 3v9M6 20v3M16 20v3"/><circle cx="6" cy="16.5" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="16.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+          </div>
+          <p class="status-row"><span class="status-text"><span id="progress-caption" class="bus-state" hidden></span><span id="status-label" class="estimate-label">Checking for an estimate</span></span></p>
+        </section>
+        <div class="estimate-context">
+          <ol id="trip-events" class="trip-events" aria-label="Trip events" hidden></ol>
+          <p id="estimate-message" class="estimate-message"></p>
+          <p id="next-trip-note" class="next-trip-note"></p>
+          <p id="evidence-caption" class="evidence-caption"><span id="basis-line">No estimate available yet</span><span id="traffic-note"></span><span id="weather-note"></span><span id="freshness"></span></p>
+        </div>
+      </article>
+      <p id="limitation" class="limitation"></p>
+      <details class="help">
+        <summary>Help</summary>
+        <div class="help-body">
+          <p>Times are when the bus reaches the area around the stop. Drop-off may be a minute or two later.</p>
+          <p>Arrival estimates use the bus’s GPS, past trips, and traffic estimates when available. GPS data may be delayed or unavailable.</p>
+          <p>This page refreshes itself every 30 seconds. Alerts are optional and set separately on each device.</p>
+          <p id="contact-line" hidden></p>
+          <div class="signout-row">
+            <p>Signing out removes access on this device. You’ll need the shared code to get back in.</p>
+            <button id="signout" class="alert-button" type="button">Sign out</button>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+  <noscript><p class="noscript">JavaScript is required to show the arrival estimate.</p></noscript>
+</body>
+</html>

@@ -1,0 +1,38 @@
+[project]
+name = "stop-time"
+version = "0.0.0"
+description = "Estimates when a school bus will reach a family's stop."
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+
+# Developer tools only; the tracker has no Python runtime dependencies.
+[tool.ruff]
+target-version = "py39"
+required-version = "==0.16.10"
+
+[tool.ruff.lint]
+# First-stage correctness checks, using a positive rule list rather than ignores.
+# Includes invalid syntax, undefined names, bad format strings, control-flow
+# mistakes, unused imports/locals and unsafe function-call defaults.
+select = ["E4", "E9", "F5", "F6", "F7", "F81", "F82", "F901", "F401", "F841", "B008", "B006", "B011", "B012", "B018"]
+
+[tool.mypy]
+python_version = "3.9"
+files = [
+  "stoptime/clock.py",
+  "stoptime/household.py",
+  "stoptime/forecasting.py",
+  "stoptime/telemetry.py",
+  "stoptime/availability.py",
+  "stoptime/school_calendar.py",
+  "stoptime/route_learning.py",
+  "stoptime/data_source.py",
+  "stoptime/errors.py",
+  "stoptime/journal.py",
+]
+strict = true
+# Modules outside "files" are not yet strict; report only errors in listed files.
+follow_imports = "silent"
+warn_unused_configs = true
+show_error_codes = true

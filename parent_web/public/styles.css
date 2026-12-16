@@ -1,0 +1,1089 @@
+/* Design tokens */
+:root {
+  color-scheme: light dark;
+  --page: #fbfcfe;
+  --ink: #172536;
+  --muted: #586b80;
+  --accent: #3d611b;
+  --line: #d9e0e8;
+  --input: #fff;
+  --focus: #315fb5;
+  --warning: #805714;
+  --error: #aa3232;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #121d2a;
+    --ink: #f8fafe;
+    --muted: #a7b3c4;
+    --accent: #ddf77a;
+    --line: #344152;
+    --input: #192838;
+    --focus: #b3ceff;
+    --warning: #f1c877;
+    --error: #ffa8a8;
+  }
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--page);
+  color: var(--ink);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: -.025em;
+  line-height: 1.4;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.noscript {
+  margin: 32px;
+}
+
+/* Page shell and header */
+.page-shell {
+  width: min(calc(100% - 48px), 560px);
+  margin: 0 auto;
+  padding: max(20px, env(safe-area-inset-top)) 0 max(28px, env(safe-area-inset-bottom));
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--line);
+}
+
+.page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bus-mark {
+  width: 21px;
+  height: 24px;
+  color: var(--accent);
+  flex: none;
+}
+
+.text-button {
+  min-height: 44px;
+  padding: 10px 0 10px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.text-button:hover {
+  color: var(--ink);
+}
+
+.arrival-surface {
+  padding-top: 8px;
+}
+
+/* Sign-in and change-code forms */
+.login-view {
+  max-width: 400px;
+  margin: 0 auto;
+  padding-top: clamp(40px, 10vh, 96px);
+}
+
+.login-view h1 {
+  font-size: 31px;
+  letter-spacing: -.04em;
+}
+
+.login-prompt {
+  margin: 16px 0 34px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 550;
+  margin-bottom: 9px;
+}
+
+input[type="password"] {
+  width: 100%;
+  min-height: 54px;
+  padding: 11px 15px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--input);
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.form-error {
+  min-height: 20px;
+  margin: 9px 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--error);
+}
+
+.primary-button {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--page);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.primary-button:hover {
+  opacity: .9;
+}
+
+.primary-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+/* Alerts */
+.alerts {
+  margin-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.page-header + .alerts {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.alerts-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.page-header .alerts-toggle {
+  flex: none;
+  padding-left: 4px;
+}
+
+.alerts-chevron {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .2s ease;
+}
+
+.alerts-toggle[aria-expanded="true"] .alerts-chevron {
+  transform: rotate(180deg);
+}
+
+.alert-bell {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#alerts-settings {
+  padding: 16px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.alerts-intro {
+  margin: 6px 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+#alert-options {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#alert-options label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#alert-options input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--accent);
+}
+
+#alert-options label:has(input:disabled) {
+  color: var(--muted);
+}
+
+.alerts-note {
+  margin: 11px 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.alert-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin-top: 15px;
+}
+
+.alert-actions .text-button {
+  padding-left: 0;
+  font-size: 14px;
+}
+
+.alert-button {
+  min-height: 44px;
+  padding: 9px 14px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--input);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.alert-button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+/* Bus update notice */
+.collector-notice {
+  margin: 0 0 22px;
+  padding: 13px 15px;
+  border: 1px solid var(--warning);
+  border-left-width: 4px;
+  border-radius: 7px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--warning) 8%, var(--page));
+}
+
+.collector-warning,
+.last-success {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.collector-warning {
+  font-weight: 650;
+}
+
+.last-success {
+  margin-top: 4px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.connection-error {
+  margin: 0 0 18px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--error);
+  border-radius: 7px;
+  color: var(--ink);
+  background: color-mix(in srgb, var(--error) 6%, var(--page));
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* Trip heading */
+.trip-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 7px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.service-date,
+.trip-period {
+  margin: 0;
+}
+
+.trip-period::before {
+  content: "·";
+  padding-right: 7px;
+}
+
+.service-date:empty + .trip-period::before {
+  content: none;
+  padding: 0;
+}
+
+/* Estimate: heading, clock, countdown and range */
+.estimate {
+  margin-top: 17px;
+}
+
+.estimate-heading {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+[data-state="arrived"] .estimate-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+[data-state="arrived"] .estimate-heading::before {
+  content: "";
+  width: 14px;
+  height: 8px;
+  margin-top: -4px;
+  border: solid currentColor;
+  border-width: 0 0 2.5px 2.5px;
+  transform: rotate(-45deg);
+  flex: none;
+}
+
+.estimate-time {
+  margin: 0 0 0 -4px;
+  font-size: clamp(46px, 16vw, 84px);
+  font-weight: 700;
+  letter-spacing: -.065em;
+  line-height: 1.08;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.estimate-time.is-range {
+  margin-left: -2px;
+  font-size: clamp(33px, 9.3vw, 56px);
+  letter-spacing: -.05em;
+}
+
+.estimate-time.is-message {
+  margin-left: -1px;
+  max-width: 14ch;
+  font-size: clamp(30px, 8.5vw, 43px);
+  line-height: 1.16;
+  letter-spacing: -.045em;
+  white-space: normal;
+}
+
+[data-state="stale"] .estimate-time,
+[data-state="stale"] .range-value {
+  color: var(--muted);
+}
+
+.time-period {
+  display: inline-block;
+  margin-left: .22em;
+  color: var(--muted);
+  font-size: .26em;
+  font-weight: 500;
+  letter-spacing: -.015em;
+}
+
+.estimate-time.is-range .time-period {
+  font-size: max(13px, .42em);
+}
+
+/* Countdown and range sit in a fixed column right of the clock, bottom-aligned
+   to it; the row never wraps. One emphasis step per line: clock, ink countdown, muted range. */
+.time-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.time-row .estimate-time {
+  flex: none;
+  line-height: 1;
+}
+
+.time-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin: 0;
+  padding-bottom: .5em;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-detail:not(:has(span:not(:empty))) {
+  display: none;
+}
+
+.estimate-countdown {
+  color: var(--ink);
+  font-size: clamp(15px, 4.6vw, 17px);
+  font-weight: 600;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+}
+
+[data-state="preliminary"] .estimate-countdown {
+  color: var(--warning);
+}
+
+.estimate-range {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.range-label {
+  font-size: 11px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.range-value {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Bus position timeline */
+.trip-progress {
+  --rail-top: 14px;
+  position: relative;
+  width: calc(100% - 70px);
+  margin: 28px 0 0 14px;
+  padding-top: calc(var(--rail-top) - 4px);
+}
+
+.estimate .trip-progress {
+  margin-top: 44px;
+}
+
+.trip-progress[data-direction="morning"] {
+  width: calc(100% - 96px);
+  margin-left: 40px;
+}
+
+.progress-stages {
+  position: relative;
+  display: block;
+  height: 41px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.progress-stages li {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: max-content;
+  max-width: 110px;
+  padding: 0;
+  color: var(--accent);
+  text-align: center;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.35;
+  transform: translateX(calc(-50% + 5px));
+}
+
+.progress-stages li:nth-child(1) {
+  left: 0;
+}
+
+.progress-stages li:nth-child(2) {
+  left: 50%;
+}
+
+.progress-stages li:nth-child(3) {
+  left: 100%;
+}
+
+.stage-dot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--page);
+}
+
+.progress-stages .is-passed .stage-dot {
+  background: var(--muted);
+  border-color: var(--muted);
+}
+
+.progress-stages .is-current .stage-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.progress-stages .is-next .stage-dot {
+  border-color: var(--accent);
+}
+
+.progress-leg {
+  position: absolute;
+  top: var(--rail-top);
+  height: 2px;
+  width: 50%;
+  background: var(--line);
+}
+
+.leg-first {
+  left: 5px;
+}
+
+.leg-second {
+  left: calc(50% + 5px);
+}
+
+.progress-leg.is-passed,
+.progress-leg.is-active {
+  background: var(--accent);
+}
+
+.trip-progress.is-last-seen .progress-leg.is-active {
+  background: var(--line);
+}
+
+.progress-bus {
+  position: absolute;
+  top: calc(var(--rail-top) - 38px);
+  left: var(--bus-position);
+  width: 28px;
+  height: 32px;
+  transform: translateX(-50%) rotate(0deg);
+  transform-origin: 50% 85%;
+  color: var(--accent);
+  background: transparent;
+  transition: left .9s cubic-bezier(.3, .7, .3, 1);
+}
+
+.progress-bus::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 20px;
+  height: 3px;
+  margin-left: -10px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: .18;
+}
+
+.progress-bus svg {
+  width: 100%;
+  height: 100%;
+}
+
+.progress-bus svg rect {
+  fill: var(--page);
+}
+
+.trip-progress.is-last-seen .progress-bus,
+.trip-progress.is-complete .progress-bus {
+  color: var(--muted);
+}
+
+.trip-progress[data-marker="0"] { --bus-position: 5px; }
+.trip-progress[data-marker="0.2"] { --bus-position: calc(10% + 5px); }
+.trip-progress[data-marker="0.5"] { --bus-position: calc(25% + 5px); }
+.trip-progress[data-marker="0.6"] { --bus-position: calc(30% + 5px); }
+.trip-progress[data-marker="1"] { --bus-position: calc(50% + 5px); }
+.trip-progress[data-marker="1.4"] { --bus-position: calc(70% + 5px); }
+.trip-progress[data-marker="1.5"] { --bus-position: calc(75% + 5px); }
+.trip-progress[data-marker="1.8"] { --bus-position: calc(90% + 5px); }
+.trip-progress[data-marker="2"] { --bus-position: calc(100% + 5px); }
+
+/* Status line under the timeline: bus state, then an estimate-quality tag that wraps cleanly. */
+.estimate-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin: 20px 0 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.estimate-label::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+[data-state="preliminary"] .estimate-label,
+[data-state="stale"] .estimate-label,
+[data-state="error"] .estimate-label,
+[data-state="delayed"] .estimate-label {
+  color: var(--warning);
+}
+
+[data-state="waiting"] .estimate-label,
+[data-state="unavailable"] .estimate-label,
+[data-state="no_service"] .estimate-label {
+  color: var(--muted);
+}
+
+.status-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 18px 0 0;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.status-row:not(:has(.status-text > span:not([hidden]))) {
+  display: none;
+}
+
+.status-row::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-top: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.status-text {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.status-row .bus-state {
+  color: var(--ink);
+}
+
+.status-row .estimate-label {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  padding: 1px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 13%, transparent);
+  color: inherit;
+  font-size: 12.5px;
+}
+
+.status-row .estimate-label::before {
+  content: none;
+}
+
+[data-state="preliminary"] .status-row,
+[data-state="stale"] .status-row,
+[data-state="error"] .status-row,
+[data-state="delayed"] .status-row {
+  color: var(--warning);
+}
+
+[data-state="waiting"] .status-row,
+[data-state="unavailable"] .status-row,
+[data-state="no_service"] .status-row,
+[data-state="scheduled"] .status-row {
+  color: var(--muted);
+}
+
+/* Below the rule: trip events, any state note, then one quiet evidence footnote. */
+.estimate-context {
+  margin-top: 24px;
+  padding-top: 19px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.estimate-context > :first-child:not([hidden]) {
+  margin-top: 0;
+}
+
+.trip-events {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.trip-events li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0 5px 18px;
+  color: var(--ink);
+}
+
+.trip-events li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 12px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.trip-events li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 21px;
+  bottom: -9px;
+  width: 1px;
+  background: var(--line);
+}
+
+.trip-events li.is-expected {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.trip-events li.is-expected::before {
+  background: var(--page);
+  border: 1.5px solid var(--muted);
+  width: 5px;
+  height: 5px;
+}
+
+.event-time {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.estimate-message {
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.trip-events[hidden] + .estimate-message {
+  margin-top: 0;
+}
+
+.next-trip-note {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.evidence-caption {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.evidence-caption > span:not(:empty) ~ span:not(:empty)::before {
+  content: " · ";
+}
+
+.evidence-caption #freshness {
+  white-space: nowrap;
+}
+
+.limitation {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+/* Empty text slots take no space. */
+.estimate-countdown:empty,
+.estimate-range:empty,
+.estimate-message:empty,
+.next-trip-note:empty,
+.connection-error:empty,
+.limitation:empty,
+.alerts-note:empty {
+  display: none;
+}
+
+/* Help disclosure holds the source note, contact, and sign-out. */
+.help {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.help summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.help summary::-webkit-details-marker {
+  display: none;
+}
+
+.help summary::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin-top: -3px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  transition: transform .2s ease;
+}
+
+.help[open] summary::after {
+  margin-top: 3px;
+  transform: rotate(-135deg);
+}
+
+.help summary:hover {
+  color: var(--ink);
+}
+
+.help-body {
+  padding-bottom: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.help-body p {
+  margin: 0 0 10px;
+}
+
+.help-body a {
+  color: var(--ink);
+}
+
+.signout-row {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+/* Motion: a visibly bouncing bus with a squashing shadow, gliding between updates. */
+.trip-progress.is-traveling .progress-bus {
+  animation: bus-drive 1.1s ease-in-out infinite;
+}
+
+.trip-progress.is-traveling .progress-bus::after {
+  animation: bus-shadow 1.1s ease-in-out infinite;
+}
+
+@keyframes bus-drive {
+  0%, 100% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+  25% { transform: translateX(-50%) translateY(-3px) rotate(-4deg); }
+  50% { transform: translateX(-50%) translateY(0) rotate(0deg); }
+  75% { transform: translateX(-50%) translateY(-3px) rotate(4deg); }
+}
+
+@keyframes bus-shadow {
+  0%, 50%, 100% { transform: scaleX(1); opacity: .2; }
+  25%, 75% { transform: scaleX(.7); opacity: .1; }
+}
+
+/* Road ahead: dashes flowing toward the destination while the bus is moving. */
+.trip-progress.is-traveling .progress-leg:not(.is-passed):not(.is-active) {
+  background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+  background-size: 12px 2px;
+  animation: road-flow .8s linear infinite;
+}
+
+@keyframes road-flow {
+  to { background-position: -12px 0; }
+}
+
+.trip-progress.is-traveling .is-next .stage-dot {
+  animation: stop-pulse 2s ease-out infinite;
+}
+
+@keyframes stop-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); }
+  100% { box-shadow: 0 0 0 9px transparent; }
+}
+
+/* A changed clock settles in; the live status dot gets a small heartbeat. */
+.estimate-time.is-updated {
+  animation: clock-settle .6s cubic-bezier(.2, .8, .3, 1.2);
+}
+
+@keyframes clock-settle {
+  0% { opacity: .2; transform: translateY(8px); }
+  100% { opacity: 1; transform: none; }
+}
+
+[data-state="arrived"] .estimate-heading::before {
+  animation: check-in .5s cubic-bezier(.2, .8, .3, 1.4) both;
+}
+
+@keyframes check-in {
+  from { opacity: 0; transform: rotate(-45deg) scale(.3); }
+  to { opacity: 1; transform: rotate(-45deg) scale(1); }
+}
+
+[data-state="live"] .status-row::before {
+  animation: live-beat 2s ease-in-out infinite;
+}
+
+@keyframes live-beat {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .3; }
+}
+
+button:active:not(:disabled),
+.help summary:active {
+  transform: scale(.97);
+}
+
+/* Wide screens */
+@media (min-width: 700px) {
+  .page-shell {
+    padding-top: 42px;
+  }
+
+  .page-header {
+    padding-bottom: 19px;
+  }
+
+  .trip-heading {
+    font-size: 14px;
+  }
+
+  .estimate {
+    margin-top: 20px;
+  }
+
+  .estimate-label {
+    margin-top: 22px;
+  }
+
+  .estimate-context {
+    margin-top: 28px;
+  }
+
+  .collector-warning,
+  .last-success {
+    font-size: 14px;
+  }
+
+  .limitation {
+    font-size: 13px;
+  }
+}
+
+/* Narrow screens */
+@media (max-width: 360px) {
+  .page-shell {
+    width: calc(100% - 40px);
+  }
+
+  .page-title {
+    gap: 9px;
+  }
+
+  .trip-heading {
+    font-size: 12px;
+  }
+
+  .estimate-time.is-range {
+    font-size: 8.8vw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
