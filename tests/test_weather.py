@@ -1,4 +1,5 @@
 """Public-station synthetic fixtures only; provider calls are always mocked."""
+import io
 import household_support  # noqa: F401
 import ast
 import datetime as dt
@@ -346,7 +347,7 @@ class WeatherTests(unittest.TestCase):
     def test_failure_categories_and_cold_budget_are_sanitized(self):
         import urllib.error
         self.assertEqual(weather._failure_category(TimeoutError("private raw detail")), "timeout")
-        with urllib.error.HTTPError(HOURLY, 503, "private raw detail", {}, None) as err:
+        with urllib.error.HTTPError(HOURLY, 503, "private raw detail", {}, io.BytesIO()) as err:
             self.assertEqual(weather._failure_category(err), "http")
         self.assertEqual(weather._failure_category(ValueError("private raw detail")), "normalization")
         self.assertEqual(weather._failure_category(urllib.error.URLError(TimeoutError())), "timeout")
